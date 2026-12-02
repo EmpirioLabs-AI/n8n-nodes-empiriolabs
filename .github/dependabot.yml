@@ -8,3 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # @n8n/node-cli 1.x is the toolchain for n8n 3. This node builds for n8n 2 with the 0.x line (npm tag `stable`); move to 1.x when n8n's stable release is 3.
+      - dependency-name: "@n8n/node-cli"
+        update-types: ["version-update:semver-major"]
+      # The n8n node CLI lints and builds with typescript-eslint and ts-morph, which need TypeScript below 6.1 (2026-12-01).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
